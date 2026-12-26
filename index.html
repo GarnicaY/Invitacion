@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffe4ec" />
+  <meta name="description" content="Una invitación especial, hecha con mucho amor." />
+  <title>Tengo una pregunta para ti... ❤️</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ==========================================================
+       Decoración ambiental (no intercepta clics ni toques)
+       ========================================================== -->
+  <div class="ambient-layer" aria-hidden="true">
+    <span class="ambient-heart ambient-heart--1">♥</span>
+    <span class="ambient-heart ambient-heart--2">♥</span>
+    <span class="ambient-heart ambient-heart--3">♥</span>
+    <span class="ambient-heart ambient-heart--4">♥</span>
+    <span class="ambient-heart ambient-heart--5">♥</span>
+    <span class="ambient-heart ambient-heart--6">♥</span>
+  </div>
+
+  <main class="stage">
+    <!-- ========================================================
+         PANTALLA 1: INVITACIÓN INICIAL
+         ======================================================== -->
+    <section class="card screen screen--invite is-active" id="inviteScreen" aria-labelledby="inviteTitle">
+      <!-- Flores decorativas en las esquinas -->
+      <svg class="corner-flower corner-flower--top" viewBox="0 0 100 100" aria-hidden="true">
+        <g fill="currentColor">
+          <ellipse cx="50" cy="24" rx="11" ry="20" />
+          <ellipse cx="50" cy="76" rx="11" ry="20" />
+          <ellipse cx="24" cy="50" rx="20" ry="11" />
+          <ellipse cx="76" cy="50" rx="20" ry="11" />
+          <ellipse cx="32" cy="32" rx="11" ry="19" transform="rotate(-45 32 32)" />
+          <ellipse cx="68" cy="68" rx="11" ry="19" transform="rotate(-45 68 68)" />
+          <ellipse cx="68" cy="32" rx="11" ry="19" transform="rotate(45 68 32)" />
+          <ellipse cx="32" cy="68" rx="11" ry="19" transform="rotate(45 32 68)" />
+          <circle cx="50" cy="50" r="11" fill="#ffd166" />
+        </g>
+      </svg>
+
+      <p class="eyebrow">Para ti, con todo mi amor</p>
+
+      <h1 class="title" id="inviteTitle" tabindex="-1">Tengo una pregunta para ti...</h1>
+
+      <!-- Ilustración romántica: corazón animado con destellos -->
+      <div class="heart-illustration" aria-hidden="true">
+        <span class="sparkle sparkle--1">✦</span>
+        <span class="sparkle sparkle--2">✧</span>
+        <span class="sparkle sparkle--3">✦</span>
+        <svg class="heart-svg" viewBox="0 0 200 180">
+          <defs>
+            <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff8fb1" />
+              <stop offset="55%" stop-color="#f04774" />
+              <stop offset="100%" stop-color="#d81b4f" />
+            </linearGradient>
+          </defs>
+          <!-- Corazón principal -->
+          <path class="heart-shape"
+            d="M100 162 C92 155 20 108 20 62 C20 34 41 16 65 16 C82 16 94 26 100 39 C106 26 118 16 135 16 C159 16 180 34 180 62 C180 108 108 155 100 162 Z"
+            fill="url(#heartGradient)" />
+          <!-- Brillo suave sobre el corazón -->
+          <path d="M48 52 C48 38 58 30 70 30 C76 30 81 33 84 38"
+            fill="none" stroke="rgba(255,255,255,.75)" stroke-width="7" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <p class="question">¿Te gustaría tener una cita conmigo?</p>
+
+      <!-- Zona de botones: el "Sí" nunca se mueve; el "No" puede escaparse -->
+      <div class="actions">
+        <button class="btn btn-yes" id="yesBtn" type="button">¡SÍ! ❤️</button>
+
+        <span class="no-slot">
+          <!-- Marcador invisible: conserva el espacio cuando el botón "No" se desplaza -->
+          <span class="btn btn-no no-placeholder" aria-hidden="true">No 💔</span>
+          <button class="btn btn-no" id="noBtn" type="button">No 💔</button>
+        </span>
+      </div>
+
+      <p class="hint">Pista: el botón «No» es un poquito tímido 😉</p>
+
+      <svg class="corner-flower corner-flower--bottom" viewBox="0 0 100 100" aria-hidden="true">
+        <g fill="currentColor">
+          <ellipse cx="50" cy="24" rx="11" ry="20" />
+          <ellipse cx="50" cy="76" rx="11" ry="20" />
+          <ellipse cx="24" cy="50" rx="20" ry="11" />
+          <ellipse cx="76" cy="50" rx="20" ry="11" />
+          <ellipse cx="32" cy="32" rx="11" ry="19" transform="rotate(-45 32 32)" />
+          <ellipse cx="68" cy="68" rx="11" ry="19" transform="rotate(-45 68 68)" />
+          <ellipse cx="68" cy="32" rx="11" ry="19" transform="rotate(45 68 32)" />
+          <ellipse cx="32" cy="68" rx="11" ry="19" transform="rotate(45 32 68)" />
+          <circle cx="50" cy="50" r="11" fill="#ffd166" />
+        </g>
+      </svg>
+    </section>
+
+    <!-- ========================================================
+         PANTALLA 2: RESPUESTA ACEPTADA + CELEBRACIÓN
+         ======================================================== -->
+    <section class="card screen screen--success" id="successScreen" aria-labelledby="successTitle" hidden>
+      <div class="success-hearts" aria-hidden="true">
+        <span>💖</span><span>❤️</span><span>💕</span><span>💗</span><span>❤️</span>
+      </div>
+
+      <p class="eyebrow">¡Qué alegría!</p>
+      <h2 class="title" id="successTitle" tabindex="-1">¡Sabía que dirías que sí! ❤️</h2>
+      <p class="subtitle">Prepárate para una cita especial</p>
+
+      <div class="success-divider" aria-hidden="true">✦ ── ♥ ── ✦</div>
+
+      <button class="btn btn-primary" id="viewDateBtn" type="button">Ver nuestra cita</button>
+    </section>
+
+    <!-- ========================================================
+         PANTALLA 3: DETALLES DE LA CITA
+         ✏️ Personaliza el texto entre corchetes con tus datos
+         ======================================================== -->
+    <section class="card screen screen--date" id="dateScreen" aria-labelledby="dateTitle" hidden>
+      <p class="eyebrow">Nuestro momento</p>
+      <h2 class="title" id="dateTitle" tabindex="-1">Nuestra cita</h2>
+
+      <ul class="details">
+        <li class="detail">
+          <span class="detail-icon" aria-hidden="true">📍</span>
+          <div class="detail-text">
+            <span class="detail-label">Lugar</span>
+            <span class="detail-value">Tu casa</span>
+          </div>
+        </li>
+        <li class="detail">
+          <span class="detail-icon" aria-hidden="true">📅</span>
+          <div class="detail-text">
+            <span class="detail-label">Fecha</span>
+            <span class="detail-value">26/12/2026</span>
+          </div>
+        </li>
+        <li class="detail">
+          <span class="detail-icon" aria-hidden="true">🕰️</span>
+          <div class="detail-text">
+            <span class="detail-label">Hora</span>
+            <span class="detail-value">5:30 p.m.</span>
+          </div>
+        </li>
+        <li class="detail">
+          <span class="detail-icon" aria-hidden="true">✨</span>
+          <div class="detail-text">
+            <span class="detail-label">Actividad</span>
+            <span class="detail-value">Es un secreto </span>
+          </div>
+        </li>
+      </ul>
+
+      <p class="quote">«Contigo, hasta los días más sencillos se vuelven inolvidables.» ❤️</p>
+
+      <button class="btn btn-ghost" id="backBtn" type="button">Volver</button>
+    </section>
+  </main>
+
+  <!-- Capa de corazones y confeti (siempre detrás de los botones, sin bloquear interacción) -->
+  <div class="celebration-layer" id="celebrationLayer" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
